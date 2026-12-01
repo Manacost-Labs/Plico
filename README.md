@@ -4,14 +4,14 @@
 [hs-manacost.ru](https://hs-manacost.ru) и [kolodahearthstone.com](https://kolodahearthstone.com).
 
 Репозиторий выделен из `Manacost-Labs/hs-manacost.ru` с сохранением истории этих файлов
-(26 коммитов, срез `1cd0c4ae`, 2026-12-01). Пути внутри совпадают с hs-manacost.ru.
+(срез `1cd0c4ae`, 2026-12-01; загрузка с уменьшением фото из `5c442f47`, PR #343). Пути внутри совпадают с hs-manacost.ru.
 
 ## Что внутри
 
 | Путь | Что делает |
 |---|---|
 | `wordpress/mu-plugins/hs-local-image-optimizer.php`, `…/src/` | После загрузки создаёт рядом с оригиналом и каждым размером сжатые копии `файл.jpg.webp` и `файл.jpg.avif` (`cwebp`, `avifenc`). Оригинал не меняется. Фоновая очередь (Action Scheduler или WP-Cron), повторы, восстановление потерянных заданий, статистика в медиатеке. |
-| `wordpress/mu-plugins/hs-media-upload-accelerator.php`, `…/` | Ускоряет загрузку: в ответе на загрузку создаются только размеры для редактора, остальные — в фоне. Готовые загрузки можно сразу выбрать в окне медиа. |
+| `wordpress/mu-plugins/hs-media-upload-accelerator.php`, `…/` | Ускоряет загрузку: в ответе на загрузку создаются только размеры для редактора, остальные — в фоне. Готовые загрузки можно сразу выбрать в окне медиа. JPEG-фото больше 2560 px уменьшаются в браузере до отправки, с учётом поворота из EXIF. PNG-графика уходит без изменений. Браузерная проверка: `tests/upload-resize/`, запуск `ops/integration/upload-resize.sh` в hs-manacost.ru. |
 | `ops/nginx/media-negotiation/` | Отдача по одному адресу: nginx смотрит `Accept` и отдаёт AVIF, затем WebP, затем оригинал; сначала с диска, потом из S3 (OVH). `Vary: Accept`. |
 | `ops/media/`, `ops/systemd/hs-manacost-media-backfill.*`, `ops/s3-offload/backfill-cleanup-limit.conf` | Дозаполнение копий для старых загрузок небольшими партиями с ограничением нагрузки и места на диске. |
 | `bench/` | Сравнение настроек кодеков по весу и визуальному качеству (SSIMULACRA2). |
